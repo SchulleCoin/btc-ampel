@@ -37,15 +37,27 @@ label.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding:24px 0;border-bottom:1px solid var(--rule)}
-.light{display:flex;gap:16px;align-items:center}
-.lamp{flex:none;display:flex;flex-direction:column;gap:10px;background:#1b2224;padding:12px;border-radius:40px}
-.lamp i{width:54px;height:54px;border-radius:50%;background:#2e383a;display:block;transition:background .3s,box-shadow .3s}
+.light{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.lamp{flex:none;display:flex;gap:8px;background:#1b2224;padding:7px 9px;border-radius:24px}
+.lamp i{width:24px;height:24px;border-radius:50%;background:#2e383a;display:block;transition:background .3s,box-shadow .3s}
 .lamp i.on.r{background:var(--r);box-shadow:0 0 22px var(--r)}.lamp i.on.y{background:var(--y);box-shadow:0 0 22px var(--y)}.lamp i.on.g{background:var(--g);box-shadow:0 0 22px var(--g)}
 .verdict{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.12}
 .sub{color:var(--mute);font-size:14px;margin-top:6px}
-.gauge{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--r),var(--y) 50%,var(--g));margin:18px 0 6px}
-.gauge b{position:absolute;top:-6px;width:4px;height:24px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .4s}
-.gl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--r),color-mix(in srgb,var(--r) 30%,var(--off)) 30%,var(--off) 30%,var(--off) 70%,color-mix(in srgb,var(--g) 30%,var(--off)) 70%,var(--g));margin:20px 0 4px}
+.gauge::before,.gauge::after{content:"";position:absolute;top:-5px;width:2px;height:24px;background:var(--mute)}
+.gauge::before{left:30%}.gauge::after{left:70%}
+.gauge b{position:absolute;top:-7px;width:5px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .4s;z-index:1}
+.gm{position:relative;height:16px;font-size:11px;color:var(--mute)}.gm span{position:absolute;transform:translateX(-50%)}
+.gl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.gl b{color:var(--ink);font-weight:600}
+.axes{display:grid;gap:12px;margin-top:18px}
+.axh{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}.axh small{color:var(--mute);font-size:12px}.axh b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--r),var(--off) 50%,var(--g))}
+.mini b{position:absolute;top:-5px;width:4px;height:16px;background:var(--ink);border-radius:2px;transform:translateX(-50%);left:50%;transition:left .4s}
+details.inf summary{display:block;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}details.inf summary::-webkit-details-marker{display:none}
+.ib{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid var(--teal);color:var(--teal);border-radius:50%;font:italic 700 11px Georgia,serif;margin-left:6px;vertical-align:1px}
+details.inf[open] .ib{background:var(--teal);color:var(--bg)}
+details.inf p{margin:6px 0 4px;font-size:13px;line-height:1.45;color:var(--mute);font-weight:400}
+tr.grp td{padding:14px 0 4px!important;font-weight:600;font-size:12px;color:var(--teal);border-bottom:1px solid var(--rule)}tr.grp td::before{display:none}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:14px}
 .why ul{margin:4px 0 0;padding-left:18px}.why strong{font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:start;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;align-content:start}
@@ -77,7 +89,7 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .err{color:var(--r);font-size:13px;margin-top:8px}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 @media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:1fr}.lamp i{width:44px;height:44px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.fig{min-height:300px}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.fig{min-height:300px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -103,7 +115,12 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         <div><div class="verdict" id="verdict">Daten laden …</div><div class="sub" id="vsub"></div></div>
       </div>
       <div class="gauge"><b id="needle" style="left:50%"></b></div>
-      <div class="gl"><span>−100 ungünstig</span><span id="scoreTxt">Score –</span><span>+100 günstig</span></div>
+      <div class="gm"><span style="left:30%">−40</span><span style="left:70%">+40</span></div>
+      <div class="gl"><span>◀ Short-Zone</span><b id="scoreTxt">Score –</b><span>Long-Zone ▶</span></div>
+      <div class="axes">
+        <div><details class="inf"><summary><span class="axh"><span>Richtung <small>Trend und Flows</small><i class="ib">i</i></span><b id="rTxt">–</b></span></summary><p>Wohin läuft der Markt? Mittel aus Trend (gleitende Durchschnitte) und Flows (Coinbase-Premium, ETF-Flows, Nasdaq), je zur Hälfte. Skala −2 bis +2: links bärisch, rechts bullisch. Zählt 60 % im Score, weil gegen die Richtung zu handeln das größte Risiko ist.</p></details><div class="mini"><b id="rNeedle"></b></div></div>
+        <div><details class="inf"><summary><span class="axh"><span>Timing <small>Überdehnung, Positionierung</small><i class="ib">i</i></span><b id="tTxt">–</b></span></summary><p>Ist jetzt ein guter Moment? Mittel aus RSI, Fear &amp; Greed, Funding, Open Interest und Perp-Premium. Rechts heißt überverkauft oder short-lastig, das spricht für eine Gegenbewegung nach oben. Links heißt überhitzt. Zählt 40 % im Score, weil es den Zeitpunkt beschreibt, nicht die Richtung.</p></details><div class="mini"><b id="tNeedle"></b></div></div>
+      </div>
       <div class="why"><div><strong>Dafür</strong><ul id="pro"></ul></div><div><strong>Dagegen</strong><ul id="con"></ul></div></div>
     </div>
     <div class="kpis" id="kpis"></div>
@@ -118,7 +135,7 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <section id="indSec">
     <h2>Indikatoren</h2>
     <table class="stack"><thead><tr><th>Indikator</th><th>Wert</th><th>Signal</th><th>Einordnung</th></tr></thead><tbody id="ind"></tbody></table>
-    <p class="note">Signalfarbe aus Sicht der gewählten Richtung. Grau = keine Daten oder nicht bewertet. Gewichte stehen in Klammern.</p>
+    <p class="note">Score = 60 % Richtung (Trend und Flows je zur Hälfte) + 40 % Timing, Skala −100 (Short) bis +100 (Long). Long-Zone ab +40, Short-Zone ab −40. Grün zusätzlich nur mit CRV ≥ 2, mindestens zwei Flow-Quellen, ohne Makro-Termin und ohne Überhitzung. Signalfarbe aus Sicht der gewählten Richtung, Gewichte innerhalb der Gruppe in Klammern, Grau = keine Daten.</p>
   </section>
 
   <section class="two">
@@ -176,6 +193,7 @@ async function get(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.
 const candles=a=>(a||[]).map(k=>({t:+k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c})).sort((a,b)=>a.t-b.t);
 
 function rsi(cl,n=14){if(cl.length<n+1)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=cl[i]-cl[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<cl.length;i++){const d=cl[i]-cl[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
+function atr(k,n=14){if(k.length<n+1)return null;let a=0;for(let i=k.length-n;i<k.length;i++){const c=k[i],q=k[i-1].c;a+=Math.max(c.h-c.l,Math.abs(c.h-q),Math.abs(c.l-q))}return a/n}
 const sma=(cl,n,off=0)=>{const e=cl.length-off;if(e<n)return null;let s=0;for(let i=e-n;i<e;i++)s+=cl[i];return s/n};
 
 async function load(){
@@ -216,69 +234,106 @@ async function load(){
   render();
 }
 
+const INFO={
+ 'Trend (SMA 20 / 50)':'SMA ist der Durchschnitt der letzten 20 bzw. 50 Tagesschlusskurse. Liegt der Kurs über beiden und steigt der SMA 20, ist der Trend aufwärts, umgekehrt abwärts. Wichtigstes Richtungssignal: Gegen den Trend zu handeln braucht gute Gründe.',
+ 'Coinbase-Premium':'Preisabstand zwischen Coinbase (US-Börse, viele institutionelle Käufer) und Binance (global). Positiv heißt: US-Käufer zahlen mehr, es gibt echte Spot-Nachfrage. Negativ heißt US-Verkaufsdruck. Werte innerhalb ±0,03 % gelten als Rauschen, etwa durch den USDT-Kurs.',
+ 'ETF-Flows 3 Tage':'Netto-Zu- und Abflüsse der US-Spot-Bitcoin-ETFs über drei Handelstage. Zeigt, ob institutionelles Geld hinein- oder hinausgeht. Rund ±300 Mio. $ sind ein deutliches Signal. Werte z. B. bei Farside oder SoSoValue ablesen.',
+ 'Nasdaq / Tech':'Bitcoin läuft phasenweise eng mit Tech-Aktien, weil beide vom Risikoappetit der Anleger abhängen. Hier trägst du deine Einschätzung der Tech-Stimmung ein.',
+ 'RSI (1D / 4h)':'Relative-Stärke-Index von 0 bis 100. Er misst, wie stark die Gewinne der letzten 14 Kerzen gegenüber den Verlusten waren. Unter 30 gilt als überverkauft, über 70 als überkauft. Zeigt Erschöpfung, keine Wende: Im Trend kann er lange im Extrem bleiben. Gewertet zu 60 % Tag, 40 % 4h.',
+ 'Funding Hyperliquid':'Stündliche Gebühr zwischen Long- und Short-Positionen im Perpetual-Future. Die Basis liegt bei rund 11 % p. a., dann zahlen Longs leicht. Deutlich darüber heißt: Long-Seite überfüllt, Rücksetzer-Gefahr. Negativ heißt: Shorts zahlen, der Markt ist short-lastig, ein Short-Squeeze wird wahrscheinlicher.',
+ 'Open Interest vs. Kurs':'Open Interest ist die Summe aller offenen Futures-Positionen. Zusammen mit dem Kurs: Beides steigt = Bewegung wird von neuem Geld getragen. Kurs fällt, OI fällt = Hebel wird abgebaut, oft Bodenbildung. Kurs fällt, OI steigt = neue Shorts. Kurs steigt, OI fällt = eher Short-Eindeckung als echte Nachfrage. Erst ab 1 % OI-Veränderung gewertet.',
+ 'Perp-Premium Hyperliquid':'Abstand des Perpetual-Preises zum Spot-Preis in Basispunkten (1 bp = 0,01 %). Negativ heißt: Perp-Händler verkaufen aggressiv. Wird kontrarisch gewertet, weil eine überfüllte Seite oft gegen sich läuft. Geringes Gewicht.',
+ 'Fear & Greed':'Stimmungsindex von 0 (extreme Angst) bis 100 (extreme Gier) von alternative.me, u. a. aus Volatilität, Momentum, Social Media und Bitcoin-Dominanz. Kontraindikator: Extreme Angst war historisch oft eine gute Kaufzone, extreme Gier eine Verkaufszone. Fürs genaue Timing ungeeignet.',
+ 'Lage zu den Marken':'Chance-Risiko-Verhältnis (CRV): Abstand zum Ziel geteilt durch Abstand zum Stop. Ziel ist die nächste Marke in Trade-Richtung, der Stop liegt hinter der nächsten Marke auf der Gegenseite, mit einem Puffer von ½ ATR (durchschnittliche Tagesschwankung), damit normales Rauschen ihn nicht auslöst. Ab 2 : 1 lohnt das Risiko. Zählt nicht im Score, ist aber Bedingung für Grün.'
+};
+const openInfo=new Set();
 function indicators(){
   const n=D,p=n.px,out=[];
   const cl=(n.d1||[]).map(k=>k.c),c4=(n.h4||[]).map(k=>k.c);
-  // 1 Marken
-  let sup=nums(S.sup),res=nums(S.res);
-  if(cl.length>=20){const last=n.d1.slice(-20);sup.push(Math.min(...last.map(k=>k.l)));res.push(Math.max(...last.map(k=>k.h)))}
-  const below=sup.concat(res).filter(x=>x<p),above=sup.concat(res).filter(x=>x>p);
-  const s1=below.length?Math.max(...below):null,r1=above.length?Math.min(...above):null;
-  if(Number.isFinite(p)&&s1&&r1){const crv=(r1-p)/Math.max(p-s1,p*.01);out.push({n:'Lage zu den Marken',w:2,s:clamp(1.5*Math.log2(crv),-2,2),v:'CRV '+nf(crv,1)+' : 1',why:'Nächste Unterstützung '+nf(s1)+' ('+pc((s1/p-1)*100)+'), nächster Widerstand '+nf(r1)+' ('+pc((r1/p-1)*100)+'). Nähe zur Unterstützung ist gut für Long.'})}
-  else out.push({n:'Lage zu den Marken',w:2,s:null,v:'–',why:'Kurs außerhalb aller Marken oder keine Daten. Marken unten anpassen.'});
+  // Familien: trend + flow = Richtung, pos = Timing, setup = Bedingung (nicht im Score)
+  // 1 Trend
+  const m20=sma(cl,20),m50=sma(cl,50),m20o=sma(cl,20,5);
+  if(m20&&m50&&m20o){const s=(p>m20?.75:-.75)+(p>m50?.75:-.75)+(m20>m20o?.5:-.5);out.push({n:'Trend (SMA 20 / 50)',f:'trend',w:1,s,v:nf(m20)+' / '+nf(m50),why:s<=-1.5?'Kurs unter beiden Durchschnitten, SMA 20 fällt: Abwärtstrend.':s>=1.5?'Kurs über beiden Durchschnitten, SMA 20 steigt: Aufwärtstrend.':'Gemischtes Trendbild.'})}
+  else out.push({n:'Trend (SMA 20 / 50)',f:'trend',w:1,s:null,v:'–',why:'Zu wenige Kerzen.'});
   // 2 RSI
   const rd=rsi(cl),r4=rsi(c4);
-  if(rd!=null){const m=r4!=null?0.6*rd+0.4*r4:rd;out.push({n:'RSI (1D / 4h)',w:1.5,s:clamp((50-m)/12.5,-2,2),v:nf(rd,0)+' / '+(r4!=null?nf(r4,0):'–'),why:m<35?'Überverkauft, Gegenbewegung wahrscheinlicher.':m>65?'Überkauft, Rücksetzer wahrscheinlicher.':'Neutraler Bereich.'})}
-  else out.push({n:'RSI (1D / 4h)',w:1.5,s:null,v:'–',why:'Keine Kerzendaten.'});
-  // 3 Trend
-  const m20=sma(cl,20),m50=sma(cl,50),m20o=sma(cl,20,5);
-  if(m20&&m50&&m20o){const s=(p>m20?.75:-.75)+(p>m50?.75:-.75)+(m20>m20o?.5:-.5);out.push({n:'Trend (SMA 20 / 50)',w:1.5,s,v:nf(m20)+' / '+nf(m50),why:s<=-1.5?'Kurs unter beiden Durchschnitten, SMA 20 fällt: Long ist Gegentrend.':s>=1.5?'Intakter Aufwärtstrend.':'Gemischtes Trendbild.'})}
-  else out.push({n:'Trend (SMA 20 / 50)',w:1.5,s:null,v:'–',why:'Zu wenige Kerzen.'});
-  // 4 Funding
+  if(rd!=null){const m=r4!=null?0.6*rd+0.4*r4:rd;out.push({n:'RSI (1D / 4h)',f:'pos',w:1.5,s:clamp((50-m)/12.5,-2,2),v:nf(rd,0)+' / '+(r4!=null?nf(r4,0):'–'),why:m<35?'Überverkauft: Gegenbewegung nach oben wahrscheinlicher, aber keine Wende.':m>65?'Überkauft: Rücksetzer wahrscheinlicher.':'Neutraler Bereich.'})}
+  else out.push({n:'RSI (1D / 4h)',f:'pos',w:1.5,s:null,v:'–',why:'Keine Kerzendaten.'});
+  // 3 Funding (Basis ~11 % p. a.; nur deutliche Abweichungen zählen)
   if(Number.isFinite(n.funding)){const a=n.funding*24*365*100;let avg=null;if(n.fh&&n.fh.length)avg=n.fh.reduce((s,f)=>s+f.r,0)/n.fh.length*24*365*100;
-    out.push({n:'Funding Hyperliquid',w:1.5,s:clamp((11-a)/10,-2,2),v:pc(a,1)+' p. a.',why:(a<0?'Shorts zahlen: Markt ist short-lastig, Squeeze-Potenzial.':a>20?'Longs zahlen viel: Long-Seite überfüllt.':'Nahe am Basiswert, keine Extremposition.')+(avg!=null?' 7-Tage-Schnitt '+pc(avg,1)+'.':'')})}
-  else out.push({n:'Funding Hyperliquid',w:1.5,s:null,v:'–',why:'Keine Daten.'});
+    out.push({n:'Funding Hyperliquid',f:'pos',w:1,s:clamp((11-a)/15,-2,2),v:pc(a,1)+' p. a.',why:(a<-5?'Shorts zahlen deutlich: Markt short-lastig, Squeeze-Potenzial.':a<0?'Leicht negativ: Shorts zahlen minimal, kaum Signal.':a>30?'Longs zahlen viel: Long-Seite überfüllt.':'Nahe am Basiswert, keine Extremposition.')+(avg!=null?' 7-Tage-Schnitt '+pc(avg,1)+'.':'')})}
+  else out.push({n:'Funding Hyperliquid',f:'pos',w:1,s:null,v:'–',why:'Keine Daten.'});
   // 5 Open Interest vs Preis
   const dpx=Number.isFinite(n.prev)?(p/n.prev-1)*100:null,doi=Number.isFinite(n.boi)?n.boi:n.hloi;
   if(doi!=null&&dpx!=null){let s=0,t='Kaum Veränderung im Hebel.';
     if(Math.abs(doi)>=1){if(dpx<0&&doi<0){s=doi<-5?2:1;t='Kurs fällt, OI fällt: Hebel wird abgebaut, Boden-Signal.'}else if(dpx<0&&doi>0){s=-1;t='Kurs fällt, OI steigt: neue Shorts drücken, Trend setzt sich eher fort.'}else if(dpx>0&&doi>0){s=1;t='Kurs steigt, OI steigt: Aufwärtsbewegung wird mitgetragen.'}else{s=-1;t='Kurs steigt, OI fällt: eher Short-Eindeckung als echte Nachfrage.'}}
-    out.push({n:'Open Interest vs. Kurs',w:1,s,v:'OI '+pc(doi)+' · Kurs '+pc(dpx),why:t+(Number.isFinite(n.boi)?' (OI-Verlauf: Binance 24 h)':' (OI-Verlauf: Hyperliquid, '+n.hloiH+' h)')})}
-  else out.push({n:'Open Interest vs. Kurs',w:1,s:null,v:'–',why:'Noch kein Verlauf. Er baut sich mit jeder Aktualisierung auf (ab 4 h Abstand).'});
+    out.push({n:'Open Interest vs. Kurs',f:'pos',w:1,s,v:'OI '+pc(doi)+' · Kurs '+pc(dpx),why:t+(Number.isFinite(n.boi)?' (OI-Verlauf: Binance 24 h)':' (OI-Verlauf: Hyperliquid, '+n.hloiH+' h)')})}
+  else out.push({n:'Open Interest vs. Kurs',f:'pos',w:1,s:null,v:'–',why:'Noch kein Verlauf. Er baut sich mit jeder Aktualisierung auf (ab 4 h Abstand).'});
   // 6 HL Premium
-  if(Number.isFinite(n.prem)){const bp=n.prem*1e4;out.push({n:'Perp-Premium Hyperliquid',w:.5,s:clamp(-bp/5,-1,1),v:nf(bp,1)+' bp',why:bp<0?'Perp unter Spot: Verkaufsdruck bei den Perps.':'Perp über Spot: Long-Nachfrage bei den Perps.'})}
+  if(Number.isFinite(n.prem)){const bp=n.prem*1e4;out.push({n:'Perp-Premium Hyperliquid',f:'pos',w:.5,s:clamp(-bp/5,-1,1),v:nf(bp,1)+' bp',why:bp<0?'Perp unter Spot: Verkaufsdruck bei den Perps.':'Perp über Spot: Long-Nachfrage bei den Perps.'})}
   // 7 Coinbase Premium
-  if(Number.isFinite(n.cbp))out.push({n:'Coinbase-Premium',w:1,s:clamp(n.cbp/.075,-2,2),v:pc(n.cbp,3),why:n.cbp>0.03?'US-Spot-Käufer zahlen mehr: echte Nachfrage.':n.cbp<-0.03?'US-Spot schwächer als Binance: US-Verkaufsdruck.':'Neutral.'});
-  else out.push({n:'Coinbase-Premium',w:1,s:null,v:'–',why:'Coinbase oder Binance nicht erreichbar.'});
+  // Coinbase-Premium mit Totzone 0,03 %, weil USDT/USD-Basis und Ticker-Zeitversatz Rauschen erzeugen
+  if(Number.isFinite(n.cbp)){const x=Math.abs(n.cbp);out.push({n:'Coinbase-Premium',f:'flow',w:1,s:Math.sign(n.cbp)*clamp((x-.03)/.07,0,2),v:pc(n.cbp,3),why:n.cbp>0.03?'US-Spot-Käufer zahlen mehr: echte Nachfrage.':n.cbp<-0.03?'US-Spot schwächer als Binance: US-Verkaufsdruck.':'Im Rauschbereich, neutral.'})}
+  else out.push({n:'Coinbase-Premium',f:'flow',w:1,s:null,v:'–',why:'Coinbase oder Binance nicht erreichbar.'});
   // 8 Fear & Greed
-  if(Number.isFinite(n.fng))out.push({n:'Fear & Greed',w:1,s:clamp((50-n.fng)/17.5,-2,2),v:nf(n.fng)+' ('+n.fngTxt+')',why:n.fng<25?'Extreme Angst: Kontraindikator, eher Kaufzone.':n.fng>75?'Extreme Gier: Kontraindikator, eher Verkaufszone.':'Kein Extrem.'});
-  else out.push({n:'Fear & Greed',w:1,s:null,v:'–',why:'Nicht erreichbar.'});
+  if(Number.isFinite(n.fng))out.push({n:'Fear & Greed',f:'pos',w:1,s:clamp((50-n.fng)/17.5,-2,2),v:nf(n.fng)+' ('+n.fngTxt+')',why:n.fng<25?'Extreme Angst: Kontraindikator, eher Kaufzone, schlechtes Timing-Werkzeug.':n.fng>75?'Extreme Gier: Kontraindikator, eher Verkaufszone.':'Kein Extrem.'});
+  else out.push({n:'Fear & Greed',f:'pos',w:1,s:null,v:'–',why:'Nicht erreichbar.'});
   // 9 ETF
   const etf=parseFloat(S.etf);
-  out.push(Number.isFinite(etf)?{n:'ETF-Flows 3 Tage',w:1.5,s:clamp(etf/300,-2,2),v:nf(etf)+' Mio. $',why:etf>0?'Zuflüsse: institutionelle Nachfrage kehrt zurück.':'Abflüsse: institutioneller Verkaufsdruck.'}:{n:'ETF-Flows 3 Tage',w:1.5,s:null,v:'–',why:'Manuell eintragen.'});
+  out.push(Number.isFinite(etf)?{n:'ETF-Flows 3 Tage',f:'flow',w:1.5,s:clamp(etf/300,-2,2),v:nf(etf)+' Mio. $',why:etf>0?'Zuflüsse: institutionelle Nachfrage.':'Abflüsse: institutioneller Verkaufsdruck.'}:{n:'ETF-Flows 3 Tage',f:'flow',w:1.5,s:null,v:'–',why:'Manuell eintragen. Ohne zweite Flow-Quelle gibt es kein Grün.'});
   // 10 Nasdaq
-  out.push(S.ndq!==''?{n:'Nasdaq / Tech',w:1,s:+S.ndq,v:$('ndq').selectedOptions[0].textContent,why:'BTC läuft derzeit eng mit Tech-Aktien.'}:{n:'Nasdaq / Tech',w:1,s:null,v:'–',why:'Manuell bewerten.'});
+  out.push(S.ndq!==''?{n:'Nasdaq / Tech',f:'flow',w:1,s:+S.ndq,v:$('ndq').selectedOptions[0].textContent,why:'BTC läuft derzeit eng mit Tech-Aktien.'}:{n:'Nasdaq / Tech',f:'flow',w:1,s:null,v:'–',why:'Manuell bewerten.'});
+  // 11 Setup: CRV mit Stop hinter der Marke (½ ATR Puffer), richtungsabhängig, nicht im Score
+  let sup=nums(S.sup),res=nums(S.res);
+  if(cl.length>=20){const last=n.d1.slice(-20);sup.push(Math.min(...last.map(k=>k.l)));res.push(Math.max(...last.map(k=>k.h)))}
+  const lv=sup.concat(res),below=lv.filter(x=>x<p),above=lv.filter(x=>x>p);
+  const s1=below.length?Math.max(...below):null,r1=above.length?Math.min(...above):null,at=atr(n.d1||[]);
+  if(Number.isFinite(p)&&s1&&r1&&at){
+    const L=S.mode==='long',st=L?s1-.5*at:r1+.5*at,tg=L?r1:s1,crv=Math.abs(tg-p)/Math.abs(p-st);
+    out.push({n:'Lage zu den Marken',f:'setup',ds:true,crv,w:1,s:crv>=3?2:crv>=2?1:crv>=1?0:crv>=.5?-1:-2,v:'CRV '+nf(crv,1)+' : 1',why:(L?'Long':'Short')+': Stop '+nf(st)+' (Marke '+nf(L?s1:r1)+' '+(L?'−':'+')+' ½ ATR '+nf(at)+'), Ziel '+nf(tg)+' ('+pc((tg/p-1)*100)+'). Grün erst ab CRV 2.'})}
+  else out.push({n:'Lage zu den Marken',f:'setup',ds:true,w:1,s:null,v:'–',why:'Kurs außerhalb aller Marken oder keine Daten. Marken unten anpassen.'});
   return out;
 }
 
 function render(){
-  const dir=S.mode==='long'?1:-1,p=D.px,ind=indicators();
-  let sum=0,max=0;ind.forEach(i=>{if(i.s!=null){sum+=i.w*i.s;max+=i.w*2}});
-  let score=max?Math.round(sum/max*100)*dir:null;
-  const kind=S.mode==='long'?'Long':'Short';
-  let col='y',txt='Abwarten, kein klares Setup',sub='';
-  if(score!=null){
-    if(S.open){col=score>=25?'g':score<=-25?'r':'y';txt=col==='g'?kind+' halten, ggf. ausbauen':col==='r'?kind+' reduzieren oder schließen':'Halten, Stop respektieren'}
-    else{col=score>=25?'g':score<=-25?'r':'y';txt=col==='g'?'Gutes Niveau für '+kind+'-Einstieg':col==='r'?'Kein '+kind+'-Einstieg':'Abwarten, kein klares Setup'}
-    if(S.event&&col==='g'&&!S.open){col='y';sub='Makro-Termin in 48 h: Einstieg erst danach. '}
+  const dir=S.mode==='long'?1:-1,p=D.px,ind=indicators(),Z=40;
+  // Familien mitteln, damit korrelierte Signale (RSI, F&G, Funding …) nicht mehrfach zählen
+  const fam=f=>{const a=ind.filter(i=>i.f===f&&i.s!=null);if(!a.length)return null;let s=0,w=0;a.forEach(i=>{s+=i.s*i.w;w+=i.w});return{v:s/w,n:a.length}};
+  const tr=fam('trend'),fl=fam('flow'),po=fam('pos');
+  const R=tr&&fl?.5*tr.v+.5*fl.v:tr?tr.v:fl?fl.v:null,T=po?po.v:null;
+  const G=R==null?null:Math.round(50*(T==null?R:.6*R+.4*T));
+  const Gd=G==null?null:G*dir,Rd=R==null?null:R*dir,Td=T==null?null:T*dir;
+  const setup=ind.find(i=>i.f==='setup'&&i.s!=null),crv=setup?setup.crv:null;
+  const cd=(D.d1||[]).filter(k=>k.t+864e5<=Date.now()),lc=cd[cd.length-1],pv=cd[cd.length-2];
+  const trig=lc&&pv?(dir>0?lc.c>pv.h:lc.c<pv.l):false;
+  const kind=S.mode==='long'?'Long':'Short',other=dir>0?'Short':'Long';
+  let col='y',txt='Abwarten, kein klares Setup';const notes=[];
+  if(G==null)txt='Keine Daten';
+  else if(S.open){
+    col=Gd>=Z?'g':Gd<=-Z?'r':'y';
+    txt=Gd>=Z?kind+' halten, ggf. ausbauen':Gd<=-Z?kind+' reduzieren oder schließen':Gd>=0?kind+' halten, Stop respektieren':'Gegenwind, Stop eng führen';
     const st=+S.stop;
-    if(S.open&&st&&Number.isFinite(p)){const dist=dir*(p-st)/p*100;if(dist<=0){col='r';txt='Stop erreicht';sub='Kurs hat den Stop bei '+nf(st)+' durchbrochen. '}else if(dist<1)sub+='Nur noch '+nf(dist,1)+' % bis zum Stop. '}
-  }else txt='Keine Daten';
+    if(st&&Number.isFinite(p)){const dist=dir*(p-st)/p*100;if(dist<=0){col='r';txt='Stop erreicht';notes.push('Kurs hat den Stop bei '+nf(st)+' durchbrochen.')}else if(dist<1)notes.push('Nur noch '+nf(dist,1)+' % bis zum Stop.')}
+  }else if(Gd>=Z){
+    if(Td!=null&&Td<-1){txt='Richtung passt, aber überdehnt';notes.push(dir>0?'Rücksetzer an eine Unterstützung abwarten.':'Erholung an einen Widerstand abwarten.')}
+    else{col='g';txt=kind+'-Einstieg: Richtung und Timing passen';
+      if(crv!=null&&crv<2){col='y';txt='Richtung passt, Einstieg ungünstig';notes.push('CRV nur '+nf(crv,1)+' : 1, auf bessere Marke warten.')}
+      if(col==='g'&&(!fl||fl.n<2)){col='y';txt='Signal positiv, Datenbasis dünn';notes.push('Für Grün ETF-Flows oder Nasdaq eintragen.')}
+      if(col==='g'&&S.event){col='y';txt='Signal positiv, Makro-Termin abwarten';notes.push('Einstieg erst nach dem Termin.')}
+    }
+  }else if(Gd<=-Z){col='r';txt='Kein '+kind+'-Einstieg';notes.push('Der Markt spricht eher für '+other+'.')}
+  else if(Rd!=null&&Td!=null&&Rd<=-.5&&Td>=1){txt='Nur Gegentrend-Rebound';notes.push('Bestätigung '+(trig?'da':'fehlt noch')+': Tagesschluss '+(dir>0?'über dem Vortageshoch':'unter dem Vortagestief')+'. Wenn, dann klein und mit engem Stop.')}
+  else if(Rd!=null&&Td!=null&&Rd>=.5&&Td<=-1){txt='Richtung passt, aber überdehnt';notes.push(dir>0?'Rücksetzer an eine Unterstützung abwarten.':'Erholung an einen Widerstand abwarten.')}
   ['r','y','g'].forEach(c=>$('l'+c).classList.toggle('on',c===col));
   $('verdict').textContent=txt;
-  $('vsub').textContent=sub+(score!=null?(S.mode==='long'?'Sicht: Long':'Sicht: Short')+(S.open?' (Position offen)':' (Einstieg)'):'');
-  $('needle').style.left=(score==null?50:(score+100)/2)+'%';
-  $('scoreTxt').textContent='Score '+(score==null?'–':(score>0?'+':'')+score);
-  const sc=ind.filter(i=>i.s!=null).map(i=>({...i,m:i.s*dir*i.w})).sort((a,b)=>b.m-a.m);
+  $('vsub').textContent=notes.concat(G!=null?['Sicht: '+kind+(S.open?' (Position offen)':' (Einstieg)')]:[]).join(' ');
+  $('needle').style.left=(G==null?50:(G+100)/2)+'%';
+  $('scoreTxt').textContent='Score '+(G==null?'–':(G>0?'+':G<0?'−':'')+Math.abs(G))+(G==null?'':G>=Z?' · Long-Zone':G<=-Z?' · Short-Zone':' · neutral');
+  const sg=x=>(x>0?'+':x<0?'−':'')+nf(Math.abs(x),1);
+  $('rNeedle').style.left=(R==null?50:(clamp(R,-2,2)+2)*25)+'%';$('tNeedle').style.left=(T==null?50:(clamp(T,-2,2)+2)*25)+'%';
+  $('rTxt').textContent=R==null?'–':(R>=.5?'bullisch ':R<=-.5?'bärisch ':'neutral ')+sg(R);
+  $('tTxt').textContent=T==null?'–':(T>=.5?'überverkauft ':T<=-.5?'überhitzt ':'neutral ')+sg(T);
+  const sc=ind.filter(i=>i.s!=null).map(i=>({...i,m:(i.ds?i.s:i.s*dir)*i.w})).sort((a,b)=>b.m-a.m);
   const li=(el,arr)=>{el.replaceChildren(...(arr.length?arr:[{n:'–',v:''}]).map(i=>{const x=document.createElement('li');x.textContent=i.n+(i.v?': '+i.v:'');return x}))};
   li($('pro'),sc.filter(i=>i.m>0.5).slice(0,3));li($('con'),sc.filter(i=>i.m<-0.5).reverse().slice(0,3));
   // KPIs
@@ -286,8 +341,13 @@ function render(){
   const k=[['Preis (Mark)',nf(p)+' $',pc(dpx)+' 24 h'],['Funding / h',Number.isFinite(D.funding)?nf(D.funding*100,4)+' %':'–',Number.isFinite(D.funding)?pc(D.funding*876000,1)+' p. a.':''],['Open Interest',Number.isFinite(D.oi)?nf(D.oi*p/1e9,2)+' Mrd. $':'–',Number.isFinite(D.boi)?'Binance '+pc(D.boi)+' 24 h':D.hloi!=null?pc(D.hloi)+' / '+D.hloiH+' h':'Verlauf baut sich auf'],['Fear & Greed',Number.isFinite(D.fng)?nf(D.fng):'–',D.fngTxt||''],['Coinbase-Premium',Number.isFinite(D.cbp)?pc(D.cbp,3):'–','gegen Binance'],['Volumen 24 h',Number.isFinite(D.vol)?nf(D.vol/1e9,2)+' Mrd. $':'–','Hyperliquid']];
   $('kpis').replaceChildren(...k.map(([a,b,c])=>{const d=document.createElement('div');d.className='kpi';const s=document.createElement('span');s.textContent=a;const v=document.createElement('b');v.textContent=b;const e=document.createElement('em');e.textContent=c;d.append(s,v,e);return d}));
   // table
-  $('ind').replaceChildren(...ind.map(i=>{const tr=document.createElement('tr');const m=i.s==null?null:i.s*dir;const c=m==null?'':m>=.75?'g':m<=-.75?'r':'y';
-    const cells=[i.n+' ('+String(i.w).replace('.',',')+')',i.v,'',i.why];const hd=['Indikator','Wert','Signal','Einordnung'];cells.forEach((t,j)=>{const td=document.createElement('td');td.dataset.l=hd[j];if(j===1)td.className='num';if(j===2){const d=document.createElement('span');d.className='dot '+c;d.title=m==null?'keine Daten':nf(m,1);td.append(d)}else td.textContent=t;tr.append(td)});return tr}));
+  const grp=[['trend','Richtung · Trend'],['flow','Richtung · Flows'],['pos','Timing · Überdehnung und Positionierung'],['setup','Setup · nicht im Score, Bedingung für Grün']];
+  const rows=[];grp.forEach(([f,t])=>{const h=document.createElement('tr');h.className='grp';const td=document.createElement('td');td.colSpan=4;td.textContent=t;h.append(td);rows.push(h,...ind.filter(i=>i.f===f).map(row))});
+  $('ind').replaceChildren(...rows);
+  function row(i){const tr=document.createElement('tr');const m=i.s==null?null:i.ds?i.s:i.s*dir;const c=m==null?'':m>=.75?'g':m<=-.75?'r':'y';
+    const cells=[i.n+' ('+String(i.w).replace('.',',')+')',i.v,'',i.why];const hd=['Indikator','Wert','Signal','Einordnung'];cells.forEach((t,j)=>{const td=document.createElement('td');td.dataset.l=hd[j];if(j===1)td.className='num';if(j===2){const d=document.createElement('span');d.className='dot '+c;d.title=m==null?'keine Daten':nf(m,1);td.append(d)}
+      else if(j===0&&INFO[i.n]){const dt=document.createElement('details');dt.className='inf';const sm=document.createElement('summary');const ib=document.createElement('i');ib.className='ib';ib.textContent='i';sm.append(t,ib);const pp=document.createElement('p');pp.textContent=INFO[i.n];dt.append(sm,pp);dt.open=openInfo.has(i.n);dt.ontoggle=()=>{dt.open?openInfo.add(i.n):openInfo.delete(i.n)};td.append(dt)}
+      else td.textContent=t;tr.append(td)});return tr}
   pos();drawChart();drawFunding();
   $('stamp').textContent=D.at?'Stand '+D.at.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'medium'}):'Noch nicht geladen';
 }
