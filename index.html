@@ -154,13 +154,13 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <div id="manSec">
       <h2>Manuelle Eingaben</h2>
       <div class="form">
-        <label>ETF-Flows 3 Tage (Mio. $)<input type="number" id="etf" placeholder="z. B. −850"></label>
+        <label>ETF-Flows 3 Tage (Mio. $), nur falls Automatik fehlt<input type="number" id="etf" placeholder="z. B. −850"></label>
         <label>Nasdaq / Tech-Stimmung<select id="ndq"><option value="">nicht bewertet</option><option value="-2">stark negativ</option><option value="-1">negativ</option><option value="0">neutral</option><option value="1">positiv</option><option value="2">stark positiv</option></select></label>
         <label class="wide">Unterstützungen ($, Komma-getrennt)<input id="sup"></label>
         <label class="wide">Widerstände ($, Komma-getrennt)<input id="res"></label>
         <label class="chk wide"><input type="checkbox" id="event"> Makro-Termin in den nächsten 48 h (z. B. Arbeitsmarkt, Fed)</label>
       </div>
-      <p class="note">ETF-Flows z. B. bei Farside oder SoSoValue ablesen. Alle Eingaben werden im Browser gespeichert.</p>
+      <p class="note">ETF-Flows kommen automatisch aus etf.json (täglich per GitHub Action von SoSoValue). Das Feld wird nur genutzt, wenn diese Daten fehlen oder älter als fünf Tage sind, z. B. abgelesen bei Farside. Alle Eingaben werden im Browser gespeichert.</p>
     </div>
   </section>
 
@@ -170,7 +170,7 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <p class="note">Gestrichelte Linie: Basis-Funding von rund 11 % p. a. Darüber zahlen Longs überdurchschnittlich, unter null zahlen Shorts.</p>
   </section>
 
-  <p class="note">Quellen: Hyperliquid Info-API (Preis, Funding, Open Interest, Premium, Kerzen), alternative.me (Fear &amp; Greed), Coinbase und Binance (Coinbase-Premium, Binance-OI-Verlauf). Die Ampel ist ein regelbasiertes Hilfsmittel, keine Anlageberatung.</p>
+  <p class="note">Quellen: Hyperliquid Info-API (Preis, Funding, Open Interest, Premium, Kerzen), alternative.me (Fear &amp; Greed), SoSoValue (ETF-Flows), Coinbase und Binance (Coinbase-Premium, Binance-OI-Verlauf). Die Ampel ist ein regelbasiertes Hilfsmittel, keine Anlageberatung.</p>
 </div>
 
 <script>
@@ -207,11 +207,12 @@ async function load(){
     fng:get('https://api.alternative.me/fng/?limit=1'),
     cb:get('https://api.exchange.coinbase.com/products/BTC-USD/ticker'),
     bn:get('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'),
-    boi:get('https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=25')
+    boi:get('https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=25'),
+    etf:get('etf.json?h='+Math.floor(now/36e5))
   };
   const keys=Object.keys(jobs),res=await Promise.allSettled(Object.values(jobs)),R={},errs=[];
   const names={ctx:'Hyperliquid',d1:'Tageskerzen',h4:'4h-Kerzen',fh:'Funding-Verlauf',fng:'Fear & Greed',cb:'Coinbase',bn:'Binance Spot',boi:'Binance-OI'};
-  res.forEach((r,i)=>{if(r.status==='fulfilled')R[keys[i]]=r.value;else errs.push(names[keys[i]])});
+  res.forEach((r,i)=>{if(r.status==='fulfilled')R[keys[i]]=r.value;else if(keys[i]!=='etf')errs.push(names[keys[i]])});
   const n={};
   try{const [meta,ctxs]=R.ctx;const i=meta.universe.findIndex(u=>u.name==='BTC');const c=ctxs[i];
     n.px=+c.markPx;n.oracle=+c.oraclePx;n.funding=+c.funding;n.oi=+c.openInterest;n.prem=+c.premium;n.prev=+c.prevDayPx;n.vol=+c.dayNtlVlm}catch(e){if(R.ctx)errs.push('Hyperliquid-Format')}
@@ -220,6 +221,8 @@ async function load(){
   n.fh=(R.fh||[]).map(f=>({t:+f.time,r:+f.fundingRate}));
   try{n.fng=+R.fng.data[0].value;n.fngTxt=R.fng.data[0].value_classification}catch(e){}
   try{n.cbp=(+R.cb.price/+R.bn.price-1)*100}catch(e){}
+  try{const d=(R.etf.days||[]).filter(x=>Number.isFinite(+x.flow)).slice(0,3);
+    if(d.length){n.etfSum=d.reduce((s,x)=>s+ +x.flow,0)/1e6;n.etfN=d.length;n.etfTo=d[0].date;n.etfFrom=d[d.length-1].date;n.etfFresh=now-Date.parse(d[0].date)<5*day}}catch(e){}
   try{const a=R.boi;n.boi=(+a[a.length-1].sumOpenInterest/+a[0].sumOpenInterest-1)*100}catch(e){}
   if(Number.isFinite(n.oi)&&Number.isFinite(n.px)){
     let sn=[];try{sn=JSON.parse(localStorage.getItem(SNAP)||'[]')}catch(e){}
@@ -237,7 +240,7 @@ async function load(){
 const INFO={
  'Trend (SMA 20 / 50)':'SMA ist der Durchschnitt der letzten 20 bzw. 50 Tagesschlusskurse. Liegt der Kurs über beiden und steigt der SMA 20, ist der Trend aufwärts, umgekehrt abwärts. Wichtigstes Richtungssignal: Gegen den Trend zu handeln braucht gute Gründe.',
  'Coinbase-Premium':'Preisabstand zwischen Coinbase (US-Börse, viele institutionelle Käufer) und Binance (global). Positiv heißt: US-Käufer zahlen mehr, es gibt echte Spot-Nachfrage. Negativ heißt US-Verkaufsdruck. Werte innerhalb ±0,03 % gelten als Rauschen, etwa durch den USDT-Kurs.',
- 'ETF-Flows 3 Tage':'Netto-Zu- und Abflüsse der US-Spot-Bitcoin-ETFs über drei Handelstage. Zeigt, ob institutionelles Geld hinein- oder hinausgeht. Rund ±300 Mio. $ sind ein deutliches Signal. Werte z. B. bei Farside oder SoSoValue ablesen.',
+ 'ETF-Flows 3 Tage':'Netto-Zu- und Abflüsse der US-Spot-Bitcoin-ETFs über drei Handelstage. Zeigt, ob institutionelles Geld hinein- oder hinausgeht. Rund ±300 Mio. $ sind ein deutliches Signal. Die Daten kommen einmal täglich nach US-Handelsschluss, mit einem Tag Verzug, und decken daher nicht den heutigen Tag ab.',
  'Nasdaq / Tech':'Bitcoin läuft phasenweise eng mit Tech-Aktien, weil beide vom Risikoappetit der Anleger abhängen. Hier trägst du deine Einschätzung der Tech-Stimmung ein.',
  'RSI (1D / 4h)':'Relative-Stärke-Index von 0 bis 100. Er misst, wie stark die Gewinne der letzten 14 Kerzen gegenüber den Verlusten waren. Unter 30 gilt als überverkauft, über 70 als überkauft. Zeigt Erschöpfung, keine Wende: Im Trend kann er lange im Extrem bleiben. Gewertet zu 60 % Tag, 40 % 4h.',
  'Funding Hyperliquid':'Stündliche Gebühr zwischen Long- und Short-Positionen im Perpetual-Future. Die Basis liegt bei rund 11 % p. a., dann zahlen Longs leicht. Deutlich darüber heißt: Long-Seite überfüllt, Rücksetzer-Gefahr. Negativ heißt: Shorts zahlen, der Markt ist short-lastig, ein Short-Squeeze wird wahrscheinlicher.',
@@ -279,8 +282,11 @@ function indicators(){
   if(Number.isFinite(n.fng))out.push({n:'Fear & Greed',f:'pos',w:1,s:clamp((50-n.fng)/17.5,-2,2),v:nf(n.fng)+' ('+n.fngTxt+')',why:n.fng<25?'Extreme Angst: Kontraindikator, eher Kaufzone, schlechtes Timing-Werkzeug.':n.fng>75?'Extreme Gier: Kontraindikator, eher Verkaufszone.':'Kein Extrem.'});
   else out.push({n:'Fear & Greed',f:'pos',w:1,s:null,v:'–',why:'Nicht erreichbar.'});
   // 9 ETF
-  const etf=parseFloat(S.etf);
-  out.push(Number.isFinite(etf)?{n:'ETF-Flows 3 Tage',f:'flow',w:1.5,s:clamp(etf/300,-2,2),v:nf(etf)+' Mio. $',why:etf>0?'Zuflüsse: institutionelle Nachfrage.':'Abflüsse: institutioneller Verkaufsdruck.'}:{n:'ETF-Flows 3 Tage',f:'flow',w:1.5,s:null,v:'–',why:'Manuell eintragen. Ohne zweite Flow-Quelle gibt es kein Grün.'});
+  // Automatisch aus etf.json (GitHub Action, SoSoValue); manuelles Feld nur als Ersatz
+  const dm=s=>s.slice(8,10)+'.'+s.slice(5,7)+'.',auto=Number.isFinite(n.etfSum)&&n.etfFresh,man=parseFloat(S.etf);
+  const etf=auto?n.etfSum:man;
+  const src=auto?'SoSoValue, '+(n.etfN>1?dm(n.etfFrom)+'–':'')+dm(n.etfTo):'manuell eingetragen'+(Number.isFinite(n.etfSum)?' (automatische Daten veraltet, Stand '+dm(n.etfTo)+')':'');
+  out.push(Number.isFinite(etf)?{n:'ETF-Flows 3 Tage',f:'flow',w:1.5,s:clamp(etf/300,-2,2),v:(etf>0?'+':'')+nf(etf)+' Mio. $',why:(etf>0?'Zuflüsse: institutionelle Nachfrage.':'Abflüsse: institutioneller Verkaufsdruck.')+' Quelle: '+src}:{n:'ETF-Flows 3 Tage',f:'flow',w:1.5,s:null,v:'–',why:'Keine automatischen Daten. Unten manuell eintragen. Ohne zweite Flow-Quelle gibt es kein Grün.'});
   // 10 Nasdaq
   out.push(S.ndq!==''?{n:'Nasdaq / Tech',f:'flow',w:1,s:+S.ndq,v:$('ndq').selectedOptions[0].textContent,why:'BTC läuft derzeit eng mit Tech-Aktien.'}:{n:'Nasdaq / Tech',f:'flow',w:1,s:null,v:'–',why:'Manuell bewerten.'});
   // 11 Setup: CRV mit Stop hinter der Marke (½ ATR Puffer), richtungsabhängig, nicht im Score

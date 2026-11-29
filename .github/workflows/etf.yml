@@ -1,0 +1,31 @@
+name: ETF-Flows aktualisieren
+
+on:
+  schedule:
+    # UTC. Nach US-Handelsschluss und Abrechnung (T+1), Di–Sa morgens und mittags
+    - cron: "17 6 * * 2-6"
+    - cron: "17 14 * * 2-6"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ETF-Flows von SoSoValue holen
+        env:
+          SOSO_API_KEY: ${{ secrets.SOSO_API_KEY }}
+        run: python scripts/fetch_etf.py
+      - name: Änderungen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etf.json
+          git diff --cached --quiet || git commit -m "ETF-Flows aktualisiert"
+          git push
